@@ -89,7 +89,7 @@
   <main>
     <div class="brand">Your Brand</div>
     <h1>Something great is coming soon.</h1>
-    <p class="lead">We're working hard to launch our new website. Leave your email and we'll let you know the moment we go live.</p>
+    <p class="lead">We go live tomorrow morning at 6:00 AM. Leave your email and we'll let you know the moment we launch.</p>
 
     <div class="countdown" id="countdown" aria-label="Countdown to launch">
       <div class="unit"><span id="d">00</span><small>Days</small></div>
@@ -108,9 +108,8 @@
   </main>
 
 <script>
-  // Set your launch date here
-  const launch = new Date();
-  launch.setDate(launch.getDate() + 30);
+  // Launch: Saturday 28 Nov 2026, 6:00 AM (Lagos time, UTC+1)
+  const launch = new Date("2026-11-28T06:00:00+01:00");
 
   const pad = n => String(n).padStart(2, "0");
   function tick() {
@@ -123,6 +122,10 @@
     document.getElementById("h").textContent = pad(h);
     document.getElementById("m").textContent = pad(m);
     document.getElementById("s").textContent = pad(s);
+    if (launch - new Date() <= 0) {
+      document.querySelector("h1").textContent = "We're live!";
+      document.querySelector(".lead").textContent = "Thanks for waiting. Our website is now live.";
+    }
   }
   tick();
   setInterval(tick, 1000);
