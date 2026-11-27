@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coming Soon</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --bg-2: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: radial-gradient(circle at 20% 20%, var(--bg-2), var(--bg) 60%);
+    text-align: center;
+  }
+  main { max-width: 640px; width: 100%; }
+  .brand {
+    font-size: 0.95rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 4.5rem);
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+  p.lead {
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 40px;
+  }
+  .countdown {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  .unit {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 16px 0;
+    width: 80px;
+  }
+  .unit span { display: block; font-size: 1.8rem; font-weight: 700; }
+  .unit small { color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.1em; }
+  form { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  input[type="email"] {
+    flex: 1 1 240px;
+    padding: 14px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.06);
+    color: var(--text);
+    font-size: 1rem;
+  }
+  input[type="email"]::placeholder { color: var(--muted); }
+  input[type="email"]:focus { outline: 2px solid var(--accent); }
+  button {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #0f172a;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.9; }
+  #message { margin-top: 16px; min-height: 1.4em; color: var(--accent); font-size: 0.95rem; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <main>
+    <div class="brand">Your Brand</div>
+    <h1>Something great is coming soon.</h1>
+    <p class="lead">We're working hard to launch our new website. Leave your email and we'll let you know the moment we go live.</p>
+
+    <div class="countdown" id="countdown" aria-label="Countdown to launch">
+      <div class="unit"><span id="d">00</span><small>Days</small></div>
+      <div class="unit"><span id="h">00</span><small>Hours</small></div>
+      <div class="unit"><span id="m">00</span><small>Mins</small></div>
+      <div class="unit"><span id="s">00</span><small>Secs</small></div>
+    </div>
+
+    <form id="notify">
+      <input type="email" id="email" placeholder="Enter your email" required>
+      <button type="submit">Notify Me</button>
+    </form>
+    <div id="message" role="status"></div>
+
+    <footer>&copy; <span id="year"></span> Your Brand. All rights reserved.</footer>
+  </main>
+
+<script>
+  // Set your launch date here
+  const launch = new Date();
+  launch.setDate(launch.getDate() + 30);
+
+  const pad = n => String(n).padStart(2, "0");
+  function tick() {
+    let diff = Math.max(0, launch - new Date());
+    const d = Math.floor(diff / 86400000); diff %= 86400000;
+    const h = Math.floor(diff / 3600000); diff %= 3600000;
+    const m = Math.floor(diff / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    document.getElementById("d").textContent = pad(d);
+    document.getElementById("h").textContent = pad(h);
+    document.getElementById("m").textContent = pad(m);
+    document.getElementById("s").textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Demo handler: connect this to your email service or backend
+  document.getElementById("notify").addEventListener("submit", e => {
+    e.preventDefault();
+    document.getElementById("message").textContent = "Thanks! We'll notify you at launch.";
+    e.target.reset();
+  });
+</script>
+</body>
+</html>
